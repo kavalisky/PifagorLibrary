@@ -8,7 +8,9 @@
 </head>
 <body>
     <div class="page-wrapper">
-            <div class="logo">тут будет лого</div>
+            <div class="logo">
+                <img src="logo.png" alt="Логотип ЮКК им. Г.С.Титова">
+            </div>
         
         <section class="searchS">    
             <div>
@@ -21,6 +23,14 @@
                 >
             <button type="submit" class="searchB">Найти</button>
 
+             <button id="infoButton" class="info-button" type="button" aria-label="Информация">i</button>
+
+    <div id="infoPopup" class="info-popup" hidden>
+        <button id="infoClose" class="info-popup-close" type="button" aria-label="Закрыть">&times;</button>
+        <p>Здесь будет текст информации. Потом отредактируешь.</p>
+    </div>
+
+
         </selection>
 
 
@@ -31,6 +41,31 @@
 'тут будут пифагоры по порядку, а это будет после того как я разберусь (герман александвоич и неиронки объесняит мне ) как подключить опен серч '
 
 </div>
+
+<script>
+        (function () {
+            const infoButton = document.getElementById('infoButton');
+            const infoPopup = document.getElementById('infoPopup');
+            const infoClose = document.getElementById('infoClose');
+
+            infoButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                infoPopup.hidden = !infoPopup.hidden;
+            });
+
+            infoClose.addEventListener('click', () => {
+                infoPopup.hidden = true;
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!infoPopup.hidden &&
+                    !infoPopup.contains(e.target) &&
+                    e.target !== infoButton) {
+                    infoPopup.hidden = true;
+                }
+            });
+        })();
+    </script>
     
 </body>
 </html>
