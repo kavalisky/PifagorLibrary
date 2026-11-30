@@ -25,16 +25,19 @@
 
              <button id="infoButton" class="info-button" type="button" aria-label="Информация">i</button>
 
-    <div id="infoPopup" class="info-popup" hidden>
-        <button id="infoClose" class="info-popup-close" type="button" aria-label="Закрыть">&times;</button>
-        <p>Здесь будет текст информации. Потом отредактируешь.</p>
     </div>
+    <div id="infoModal" class="modal-overlay" hidden>
+        <div class="modal-content">
+            <button id="infoClose" class="modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <p>Здесь будет текст информации. Потом отредактируешь.</p>
+        </div>
 
 
         </selection>
 
 
             </div>
+        </br>
 
 
 
@@ -45,23 +48,20 @@
 <script>
         (function () {
             const infoButton = document.getElementById('infoButton');
-            const infoPopup = document.getElementById('infoPopup');
+            const modal = document.getElementById('infoModal');
             const infoClose = document.getElementById('infoClose');
 
-            infoButton.addEventListener('click', (e) => {
-                e.stopPropagation();
-                infoPopup.hidden = !infoPopup.hidden;
+            infoButton.addEventListener('click', () => {
+                modal.hidden = false;
             });
 
             infoClose.addEventListener('click', () => {
-                infoPopup.hidden = true;
+                modal.hidden = true;
             });
 
-            document.addEventListener('click', (e) => {
-                if (!infoPopup.hidden &&
-                    !infoPopup.contains(e.target) &&
-                    e.target !== infoButton) {
-                    infoPopup.hidden = true;
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.hidden = true;
                 }
             });
         })();
