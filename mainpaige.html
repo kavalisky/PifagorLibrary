@@ -5,51 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Картотека журналов "Пифагор"</title>
     <link rel="stylesheet" href="stylemain.css">
+    <link rel="icon" type="image/x-icon" href="logo.ico">
 </head>
 <body>
-    <div class="page-wrapper">
-            <div class="logo">
-                <img src="logo.png" alt="Логотип ЮКК им. Г.С.Титова">
-            </div>
-        
-        <section class="searchS">    
-            <div>
-                <input 
-                    type="text"
-                    id="searcI"
-                    class="search-I"
-                    placeholder="Поиск по журналам"
-                    autocomplete="on"
-                >
-            <button type="submit" class="searchB">Найти</button>
 
-             <button id="infoButton" class="info-button" type="button" aria-label="Информация">i</button>
+    <div class="GS1">
 
-    </div>
-    <div id="infoModal" class="modal-overlay" hidden>
-        <div class="modal-content">
-            <button id="infoClose" class="modal-close" type="button" aria-label="Закрыть">&times;</button>
-            <p>Здесь будет текст информации. Потом отредактируешь.</p>
+        <div class="logo">
+            <img src="logo.png" alt="Логотип ЮКК им. Г.С. Титова">
         </div>
 
+        <div class="search-S">
 
-        </selection>
+            <input
+                type="text"
+                id="searcI"
+                class="search-I"
+                placeholder="Поиск по журналам"
+                autocomplete="on"
+            >
+            <button type="submit" class="searchB">Найти</button>
+            <button id="aboutB" class="aboutB" type="button" aria-label="Информация">?</button>
 
+        </div>
 
-            </div>
-        </br>
+        <div class="PL">
+            тут будут пифагоры по порядку
+        </div>
 
+    </div>
 
+    <div id="ab" class="ab" hidden>
+        <div class="modal-content">
+            <button id="close" class="modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <p>Что такое Пифагор? Пифагор — это...</p>
+        </div>
+    </div>
 
-'тут будут пифагоры по порядку, а это будет после того как я разберусь (герман александвоич и неиронки объесняит мне ) как подключить опен серч '
-
-</div>
-
-<script>
+    <script>
         (function () {
-            const infoButton = document.getElementById('infoButton');
-            const modal = document.getElementById('infoModal');
-            const infoClose = document.getElementById('infoClose');
+            const infoButton = document.getElementById('aboutB');
+            const modal = document.getElementById('ab');
+            const infoClose = document.getElementById('close');
 
             infoButton.addEventListener('click', () => {
                 modal.hidden = false;
@@ -66,6 +63,6 @@
             });
         })();
     </script>
-    
+
 </body>
 </html>
